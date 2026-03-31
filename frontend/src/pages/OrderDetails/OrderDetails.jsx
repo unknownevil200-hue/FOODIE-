@@ -28,7 +28,7 @@ const OrderDetails = () => {
   const fetchOrderDetails = async () => {
     try {
       const response = await axios.post(
-        'http://localhost:4000/api/order/userorders',
+        `${import.meta.env.VITE_API_URL}/api/order/userorders`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -53,7 +53,7 @@ const OrderDetails = () => {
     setDownloadingInvoice(true)
     try {
       const response = await axios.get(
-        `http://localhost:4000/api/order/${order._id}/invoice`,
+        `${import.meta.env.VITE_API_URL}/api/order/${order._id}/invoice`,
         {
           headers: { Authorization: `Bearer ${token}` },
           responseType: 'blob'

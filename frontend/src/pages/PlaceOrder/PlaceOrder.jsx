@@ -90,7 +90,7 @@ const PlaceOrder = () => {
     }
 
     try {
-      let response = await axios.post("http://localhost:4000/api/order/place", orderData, {
+      let response = await axios.post(`${import.meta.env.VITE_API_URL}/api/order/place`, orderData, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (response.data.success) {
