@@ -1,0 +1,234 @@
+/**
+ * MapTracker Component Styles
+ * Real-time location tracking styles
+ */
+
+.map-tracker {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+/* Header */
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+  color: white;
+}
+
+.map-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+  transform: rotate(180deg);
+}
+
+/* Map Container */
+.map-container {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Status Info */
+.map-footer {
+  padding: 20px;
+  background: #f9f9f9;
+  border-top: 1px solid #eee;
+}
+
+.status-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-item .label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.info-item .value {
+  font-size: 16px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Map Legend */
+.map-legend {
+  display: flex;
+  gap: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.legend-color.user {
+  background: #4285F4;
+}
+
+.legend-color.agent {
+  background: #FF6B35;
+}
+
+/* API Warning */
+.api-warning {
+  background: #fff3cd;
+  color: #856404;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 13px;
+  border-top: 1px solid #ffc107;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .map-container {
+    height: 300px;
+  }
+
+  .map-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .map-header h3 {
+    font-size: 16px;
+  }
+
+  .status-info {
+    grid-template-columns: 1fr;
+  }
+
+  .map-legend {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .refresh-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-container {
+    height: 250px;
+  }
+
+  .map-header {
+    padding: 12px 16px;
+  }
+
+  .map-header h3 {
+    font-size: 14px;
+  }
+
+  .map-footer {
+    padding: 16px;
+  }
+
+  .info-item .label {
+    font-size: 11px;
+  }
+
+  .info-item .value {
+    font-size: 14px;
+  }
+
+  .legend-item {
+    font-size: 12px;
+  }
+}
+
+/* Google Maps Custom Styling */
+.map-container .gm-style-cc {
+  display: none;
+}
+
+.map-container a[href^="http://maps.google.com"],
+.map-container a[href^="https://maps.google.com"] {
+  display: none;
+}
+
+/* Loading Animation */
+@keyframes mapLoading {
+  0% {
+    background: linear-gradient(
+      90deg,
+      #f5f5f5 25%,
+      #e8e8e8 50%,
+      #f5f5f5 75%,
+      #f5f5f5 100%
+    );
+    background-size: 200% 100%;
+  }
+  100% {
+    background: linear-gradient(
+      90deg,
+      #f5f5f5 25%,
+      #e8e8e8 50%,
+      #f5f5f5 75%,
+      #f5f5f5 100%
+    );
+    background-size: 200% 100%;
+    background-position: -200% 0;
+  }
+}
+
+.map-container.loading {
+  animation: mapLoading 1.5s infinite;
+}

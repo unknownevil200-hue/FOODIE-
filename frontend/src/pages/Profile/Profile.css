@@ -1,0 +1,233 @@
+.profile {
+  min-height: 80vh;
+  padding: 2rem;
+  background: #f9f9f9;
+}
+
+.profile-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-container h1 {
+  color: #ff6347;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.profile-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: #fff4f2;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.profile-info h2 {
+  color: #49557e;
+  margin: 0;
+}
+
+.btn-logout {
+  background: #ff6347;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.btn-logout:hover {
+  background: #e5533d;
+}
+
+.orders-section h2 {
+  color: #49557e;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #ff6347;
+  padding-bottom: 0.5rem;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background: #f9f9f9;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.order-title {
+  flex: 1;
+  min-width: 200px;
+}
+
+.order-title h3 {
+  margin: 0;
+  color: #49557e;
+}
+
+.order-date {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.order-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.status {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status.food-processing {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.food-preparing {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+.status.out-for-delivery {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.status.delivered {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.btn-details {
+  background: #ff6347;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.btn-details:hover {
+  background: #e5533d;
+}
+
+.btn-expand {
+  background: #49557e;
+  color: white;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.btn-expand:hover {
+  background: #3a3f57;
+}
+
+.order-expanded {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #ff6347;
+}
+
+.order-details {
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+  background: white;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.order-details p {
+  margin: 0.5rem 0;
+  color: #49557e;
+}
+
+.order-items {
+  background: white;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.order-items h4 {
+  color: #49557e;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  color: #49557e;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.order-address {
+  background: white;
+  padding: 1rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  color: #49557e;
+}
+
+.order-address h4 {
+  color: #49557e;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.order-address p {
+  margin: 0.25rem 0;
+}
+
+.order-address .phone {
+  color: #666;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #eee;
+}
+
+.order-address strong {
+  color: #333;
+}
