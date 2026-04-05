@@ -8,6 +8,9 @@ const router = express.Router();
 router.post('/add', authMiddleware, async (req, res) => {
   try {
     let userData = await userModel.findById(req.body.userId);
+    if (!userData) {
+      return res.json({ success: false, message: 'User not found. Please log in again.' });
+    }
     const currentItemsCount = Object.values(userData.cartData || {}).reduce((sum, q) => sum + q, 0);
 
     if (currentItemsCount >= 50) {
@@ -24,7 +27,8 @@ router.post('/add', authMiddleware, async (req, res) => {
     await userModel.findByIdAndUpdate(req.body.userId, { cartData: userData.cartData });
     res.json({ success: true, message: 'Added To Cart' });
   } catch (error) {
-    res.json({ success: false, message: 'Error' });
+    console.log("Cart Add Error:", error);
+    res.json({ success: false, message: 'Error: ' + error.message });
   }
 });
 
@@ -32,7 +36,10 @@ router.post('/add', authMiddleware, async (req, res) => {
 router.post('/remove', authMiddleware, async (req, res) => {
   try {
     let userData = await userModel.findById(req.body.userId);
-    if (userData.cartData[req.body.itemId] > 0) {
+    if (!userData) {
+      return res.json({ success: false, message: 'User not found. Please log in again.' });
+    }
+    if (userData.cartData && userData.cartData[req.body.itemId] > 0) {
       userData.cartData[req.body.itemId] -= 1;
     }
     await userModel.findByIdAndUpdate(req.body.userId, { cartData: userData.cartData });
@@ -46,7 +53,10 @@ router.post('/remove', authMiddleware, async (req, res) => {
 router.post('/get', authMiddleware, async (req, res) => {
   try {
     let userData = await userModel.findById(req.body.userId);
-    res.json({ success: true, cartData: userData.cartData });
+    if (!userData) {
+      return res.json({ success: false, message: 'User not found. Please log in again.' });
+    }
+    res.json({ success: true, cartData: userData.cartData || {} });
   } catch (error) {
     res.json({ success: false, message: 'Error' });
   }

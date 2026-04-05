@@ -18,11 +18,12 @@ const Profile = () => {
       return
     }
     fetchOrders()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user])
 
   const fetchOrders = async () => {
     try {
-      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/order/userorders`, {}, {
+      const response = await axios.post('/api/order/userorders', {}, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (response.data.success) {

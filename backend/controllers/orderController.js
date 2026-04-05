@@ -8,6 +8,25 @@ const userModel = require('../models/userModel');
 const { generateInvoicePDF } = require('../services/pdfService');
 const { sendOrderConfirmationEmail, sendOrderStatusEmail } = require('../services/emailService');
 
+// Helper for automatic status updates (Simulation for customers)
+const autoUpdateStatus = async (orderId, newStatus) => {
+  try {
+    const updateQuery = { status: newStatus };
+    if (newStatus === 'Delivered') {
+      updateQuery.deliveredAt = new Date();
+    }
+    const order = await orderModel.findByIdAndUpdate(orderId, updateQuery, { new: true });
+    if (order) {
+      const user = await userModel.findById(order.userId);
+      if (user && user.email) {
+        sendOrderStatusEmail(user.email, order).catch(err => console.error('Failed to send status email:', err));
+      }
+    }
+  } catch (err) {
+    console.error('Error in autoUpdateStatus:', err);
+  }
+};
+
 /**
  * Place Order
  * POST /api/order/place
@@ -48,6 +67,12 @@ const placeOrder = async (req, res) => {
       needsPayment: paymentRequired,
       paymentMethod: paymentMethod
     });
+
+    // Simulate order progression automatically
+    setTimeout(() => autoUpdateStatus(order._id, 'Food Preparing'), 15000); // 15 seconds
+    setTimeout(() => autoUpdateStatus(order._id, 'Out for Delivery'), 30000); // 30 seconds
+    setTimeout(() => autoUpdateStatus(order._id, 'Delivered'), 45000); // 45 seconds
+
   } catch (error) {
     console.error('Error placing order:', error);
     res.json({ success: false, message: 'Error placing order' });
@@ -102,7 +127,11 @@ const getAllOrders = async (req, res) => {
  */
 const updateOrderStatus = async (req, res) => {
   try {
-    const order = await orderModel.findByIdAndUpdate(req.body.orderId, { status: req.body.status }, { new: true });
+    const updateQuery = { status: req.body.status };
+    if (req.body.status === 'Delivered') {
+      updateQuery.deliveredAt = new Date();
+    }
+    const order = await orderModel.findByIdAndUpdate(req.body.orderId, updateQuery, { new: true });
 
     // Send status update email
     const user = await userModel.findById(order.userId);

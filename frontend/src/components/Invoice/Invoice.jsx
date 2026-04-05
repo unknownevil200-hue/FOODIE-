@@ -1,7 +1,7 @@
 import React from 'react';
 import './Invoice.css';
 
-const Invoice = ({ order, user }) => {
+const Invoice = ({ order }) => {
   const orderDate = new Date(order.date);
   const invoiceNumber = `INV-${order._id.slice(-8).toUpperCase()}`;
   

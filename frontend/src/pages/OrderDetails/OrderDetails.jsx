@@ -8,6 +8,17 @@ import MapTracker from '../../components/MapTracker/MapTracker'
 import Invoice from '../../components/Invoice/Invoice'
 import './OrderDetails.css'
 
+const INDIAN_STATES_ETA = {
+  "Andhra Pradesh": 45, "Arunachal Pradesh": 90, "Assam": 80, "Bihar": 60,
+  "Chhattisgarh": 50, "Goa": 40, "Gujarat": 45, "Haryana": 35,
+  "Himachal Pradesh": 60, "Jharkhand": 60, "Karnataka": 45, "Kerala": 45,
+  "Madhya Pradesh": 50, "Maharashtra": 45, "Manipur": 90, "Meghalaya": 90,
+  "Mizoram": 90, "Nagaland": 90, "Odisha": 60, "Punjab": 35,
+  "Rajasthan": 50, "Sikkim": 90, "Tamil Nadu": 45, "Telangana": 45,
+  "Tripura": 90, "Uttar Pradesh": 50, "Uttarakhand": 60, "West Bengal": 60,
+  "Delhi": 30, "Chandigarh": 30, "Other": 120
+};
+
 const OrderDetails = () => {
   const { orderId } = useParams()
   const { token, user } = useContext(AuthContext)
@@ -16,6 +27,7 @@ const OrderDetails = () => {
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)
   const [downloadingInvoice, setDownloadingInvoice] = useState(false)
+  const [estimatedArrival, setEstimatedArrival] = useState(null)
 
   useEffect(() => {
     if (!user) {
@@ -23,18 +35,27 @@ const OrderDetails = () => {
       return
     }
     fetchOrderDetails()
+
+    // Poll for status updates every 5 seconds
+    const interval = setInterval(() => {
+      fetchOrderDetails()
+    }, 5000)
+
+    return () => clearInterval(interval)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, orderId])
 
   const fetchOrderDetails = async () => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/order/userorders`,
+        '/api/order/userorders',
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
       if (response.data.success) {
         const foundOrder = response.data.data.find(o => o._id === orderId)
         setOrder(foundOrder)
+        calculateEstimatedArrival(foundOrder)
       }
     } catch (error) {
       console.error('Error fetching order:', error)
@@ -42,6 +63,45 @@ const OrderDetails = () => {
     } finally {
       setLoading(false)
     }
+  }
+
+  const calculateEstimatedArrival = (orderData) => {
+    const now = new Date()
+    let estimatedTime = new Date(now)
+    let totalEtaMinutes = INDIAN_STATES_ETA[orderData.address?.state] || 45;
+
+    if (orderData.status === 'Food Processing') {
+      estimatedTime.setMinutes(estimatedTime.getMinutes() + totalEtaMinutes);
+    } else if (orderData.status === 'Food Preparing') {
+      estimatedTime.setMinutes(estimatedTime.getMinutes() + Math.floor(totalEtaMinutes * 0.75));
+    } else if (orderData.status === 'Out for Delivery') {
+      estimatedTime.setMinutes(estimatedTime.getMinutes() + Math.floor(totalEtaMinutes * 0.4));
+    } else if (orderData.status === 'Delivered') {
+      estimatedTime = new Date(orderData.deliveredAt || now);
+    }
+
+    setEstimatedArrival(estimatedTime)
+  }
+
+  const formatArrivalTime = (date) => {
+    if (!date) return 'Calculating...'
+    const hours = date.getHours().toString().padStart(2, '0')
+    const minutes = date.getMinutes().toString().padStart(2, '0')
+    return `${hours}:${minutes}`
+  }
+
+  const getTimeUntilArrival = (date) => {
+    if (order?.status === 'Delivered') return 'Order Delivered'
+    if (!date) return 'Calculating...'
+    const now = new Date()
+    const diff = date.getTime() - now.getTime()
+    const minutes = Math.floor(diff / 60000)
+    const hours = Math.floor(minutes / 60)
+
+    if (minutes < 0) return 'Arriving now'
+    if (minutes < 1) return 'Less than 1 min'
+    if (minutes < 60) return `${minutes} mins`
+    return `${hours}h ${minutes % 60}m`
   }
 
   /**
@@ -53,7 +113,7 @@ const OrderDetails = () => {
     setDownloadingInvoice(true)
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/api/order/${order._id}/invoice`,
+        `/api/order/${order._id}/invoice`,
         {
           headers: { Authorization: `Bearer ${token}` },
           responseType: 'blob'
@@ -92,10 +152,21 @@ const OrderDetails = () => {
 
         <OrderTracking status={order.status} />
 
+        {/* Estimated Arrival Time */}
+        <div className="arrival-info">
+          <div className="arrival-card">
+            <div className="arrival-header">⏱️ Estimated Arrival</div>
+            <div className="arrival-time">{formatArrivalTime(estimatedArrival)}</div>
+            <div className="arrival-subtitle">{getTimeUntilArrival(estimatedArrival)} away</div>
+          </div>
+        </div>
+
         {/* Map Tracker - Show when order is out for delivery or delivered */}
         {(order.status === 'Out for Delivery' || order.status === 'Delivered') && (
           <MapTracker orderId={order._id} status={order.status} />
         )}
+
+
 
         <div className="details-content">
           <div className="details-section">

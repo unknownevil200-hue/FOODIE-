@@ -5,6 +5,17 @@ import { ToastContext } from '../../components/Toast/ToastProvider'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 
+const INDIAN_STATES = {
+  "Andhra Pradesh": 40, "Arunachal Pradesh": 80, "Assam": 70, "Bihar": 50,
+  "Chhattisgarh": 40, "Goa": 30, "Gujarat": 40, "Haryana": 30,
+  "Himachal Pradesh": 50, "Jharkhand": 50, "Karnataka": 40, "Kerala": 40,
+  "Madhya Pradesh": 40, "Maharashtra": 40, "Manipur": 80, "Meghalaya": 80,
+  "Mizoram": 80, "Nagaland": 80, "Odisha": 50, "Punjab": 30,
+  "Rajasthan": 40, "Sikkim": 80, "Tamil Nadu": 40, "Telangana": 40,
+  "Tripura": 80, "Uttar Pradesh": 40, "Uttarakhand": 50, "West Bengal": 50,
+  "Delhi": 20, "Chandigarh": 20, "Other": 100
+};
+
 const PlaceOrder = () => {
   const { getTotalCartAmount, token, food_list, cartItems } = useContext(StoreContext)
   const { showSuccess, showError } = useContext(ToastContext)
@@ -18,10 +29,13 @@ const PlaceOrder = () => {
     city: "",
     state: "",
     zipcode: "",
-    country: "",
+    country: "India",
     phone: "",
     instructions: ""
   })
+
+  const deliveryFee = data.state && INDIAN_STATES[data.state] ? INDIAN_STATES[data.state] : 0;
+
 
   const [paymentMethod, setPaymentMethod] = useState('cash')
   const [loading, setLoading] = useState(false)
@@ -84,13 +98,13 @@ const PlaceOrder = () => {
     let orderData = {
       address: data,
       items: orderItems,
-      amount: getTotalCartAmount() + 2,
+      amount: getTotalCartAmount() + deliveryFee,
       paymentMethod: paymentMethod,
       payment: paymentMethod !== 'cash'
     }
 
     try {
-      let response = await axios.post(`${import.meta.env.VITE_API_URL}/api/order/place`, orderData, {
+      let response = await axios.post('/api/order/place', orderData, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (response.data.success) {
@@ -187,15 +201,18 @@ const PlaceOrder = () => {
             {errors.city && <span className="field-error">{errors.city}</span>}
           </div>
           <div>
-            <input
+            <select
               required
               name='state'
               onChange={onChangeHandler}
               value={data.state}
-              type="text"
-              placeholder='State'
               className={errors.state ? 'error' : ''}
-            />
+            >
+              <option value="" disabled>Select State</option>
+              {Object.keys(INDIAN_STATES).map((stateName) => (
+                <option key={stateName} value={stateName}>{stateName}</option>
+              ))}
+            </select>
             {errors.state && <span className="field-error">{errors.state}</span>}
           </div>
         </div>
@@ -214,15 +231,15 @@ const PlaceOrder = () => {
             {errors.zipcode && <span className="field-error">{errors.zipcode}</span>}
           </div>
           <div>
-            <input
+            <select
               required
               name='country'
               onChange={onChangeHandler}
               value={data.country}
-              type="text"
-              placeholder='Country'
               className={errors.country ? 'error' : ''}
-            />
+            >
+              <option value="India">India</option>
+            </select>
             {errors.country && <span className="field-error">{errors.country}</span>}
           </div>
         </div>
@@ -322,15 +339,15 @@ const PlaceOrder = () => {
             <hr />
             <div className="cart-total-details">
               <p>Delivery Fee</p>
-              <p>₹{2}</p>
+              <p>₹{deliveryFee}</p>
             </div>
             <hr />
             <div className="cart-total-details">
               <b>Total</b>
-              <b>₹{getTotalCartAmount() + 2}</b>
+              <b>₹{getTotalCartAmount() + deliveryFee}</b>
             </div>
           </div>
-          <button type='submit' disabled={loading}>
+          <button type='submit' disabled={loading || getTotalCartAmount() === 0}>
             {loading ? 'Processing...' : 'PLACE ORDER'}
           </button>
         </div>

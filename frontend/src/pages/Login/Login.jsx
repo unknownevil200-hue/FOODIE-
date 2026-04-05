@@ -96,7 +96,7 @@ const Login = () => {
       } else {
         showError(result.message || `Failed to ${isLogin ? 'login' : 'register'}`, 5000);
       }
-    } catch (error) {
+    } catch {
       showError('An unexpected error occurred. Please try again.', 5000);
     } finally {
       setLoading(false);

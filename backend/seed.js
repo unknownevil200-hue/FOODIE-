@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+require('dotenv').config();
 const foodModel = require('./models/foodModel');
 
 const foodData = [
@@ -202,7 +203,7 @@ const foodData = [
 
 const seedDatabase = async () => {
   try {
-    await mongoose.connect('mongodb://localhost:27017/food-delivery');
+    await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/food-delivery');
     await foodModel.deleteMany({});
     await foodModel.insertMany(foodData);
     console.log('Database seeded successfully');

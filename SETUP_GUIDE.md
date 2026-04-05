@@ -67,7 +67,7 @@ REACT_APP_GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
 STRIPE_SECRET_KEY=sk_test_your_stripe_key_here
 
 # Frontend URL
-REACT_APP_API_URL=http://localhost:4000
+VITE_API_URL=https://your-backend.onrender.com
 
 # Environment
 NODE_ENV=development
@@ -97,7 +97,7 @@ npm start
 npm run dev
 ```
 
-✅ Backend should be running on `http://localhost:4000`
+✅ Backend should be running on `${import.meta.env.VITE_API_URL}`
 
 ---
 

@@ -29,7 +29,7 @@ const AuthContextProvider = (props) => {
       } else {
         return { success: false, message: response.data.message };
       }
-    } catch (error) {
+    } catch {
       return { success: false, message: 'Error logging in' };
     }
   };
@@ -44,7 +44,7 @@ const AuthContextProvider = (props) => {
       } else {
         return { success: false, message: response.data.message };
       }
-    } catch (error) {
+    } catch {
       return { success: false, message: 'Error registering' };
     }
   };
